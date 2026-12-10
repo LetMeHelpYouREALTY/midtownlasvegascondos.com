@@ -57,6 +57,8 @@ export default async function EventDetailPage({ params }: EventPageProps) {
 
   const eventDate = eventDateFormat.format(new Date(event.startDate))
   const hasEnded = new Date(event.endDate).getTime() < Date.now()
+  // Past events keep their page but drop Event JSON-LD: Google shows no rich result for
+  // time-sensitive content that is no longer relevant (sd-policies; event doc 2026-09-08).
 
   return (
     <MidtownContentPage
@@ -87,6 +89,7 @@ export default async function EventDetailPage({ params }: EventPageProps) {
       personaBannerVariant="event"
       showAuthor
       schema={
+        hasEnded ? undefined : (
         <EventSchema
           name={event.title.split('|')[0].trim()}
           description={event.description}
@@ -108,6 +111,7 @@ export default async function EventDetailPage({ params }: EventPageProps) {
           }}
           url={`${SITE_URL}/events/${slug}`}
         />
+        )
       }
     />
   )
